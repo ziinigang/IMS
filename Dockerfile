@@ -8,8 +8,12 @@ RUN apt-get update && apt-get install -y \
     libonig-dev \
     libxml2-dev \
     libgd-dev \
+    libfreetype6-dev \
+    libjpeg62-turbo-dev \
+    libpng-dev \
     zip \
     unzip \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install \
         pdo_pgsql \
         pgsql \
@@ -17,7 +21,9 @@ RUN apt-get update && apt-get install -y \
         mbstring \
         xml \
         bcmath \
-        gd
+        gd \
+        exif \
+        pcntl
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
@@ -25,7 +31,7 @@ WORKDIR /var/www
 
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --ignore-platform-req=ext-gd
+RUN composer install --no-dev --optimize-autoloader
 
 EXPOSE 10000
 
