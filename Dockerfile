@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libonig-dev \
     libxml2-dev \
+    libgd-dev \
     zip \
     unzip \
     && docker-php-ext-install \
@@ -15,7 +16,8 @@ RUN apt-get update && apt-get install -y \
         zip \
         mbstring \
         xml \
-        bcmath
+        bcmath \
+        gd
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
@@ -23,7 +25,7 @@ WORKDIR /var/www
 
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs --verbose
+RUN composer install --no-dev --optimize-autoloader --ignore-platform-req=ext-gd
 
 EXPOSE 10000
 
