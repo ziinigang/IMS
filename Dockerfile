@@ -10,7 +10,6 @@ RUN apt-get update && apt-get install -y \
     zip \
     unzip \
     && docker-php-ext-install \
-        pdo \
         pdo_pgsql \
         pgsql \
         zip \
@@ -24,7 +23,7 @@ WORKDIR /var/www
 
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
+RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs --verbose
 
 EXPOSE 10000
 
